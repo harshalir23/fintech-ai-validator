@@ -1,3 +1,5 @@
+'use client'
+
 import CheckCard from './CheckCard'
 import GradeBadge from './GradeBadge'
 
@@ -23,13 +25,8 @@ export default function ResultsPanel({
   question,
   onRegenerate,
 }: ResultsPanelProps) {
-  // Highlight text with yellow (warnings) and red (critical) markers
-  const highlightedResponse = response
-    .replace(/\*\*(warning|yellow):\s*([^*]+)\*\*/gi, '<mark class="bg-yellow-500/20 text-yellow-200">$2</mark>')
-    .replace(/\*\*(critical|red):\s*([^*]+)\*\*/gi, '<mark class="bg-red-500/20 text-red-200">$2</mark>')
-
   return (
-    <div className="grid grid-cols-3 gap-6">
+    <div className="grid grid-cols-3 gap-6 mt-8">
       {/* Left Panel - Response (60%) */}
       <div className="col-span-2">
         <div className="card p-6">
@@ -41,9 +38,9 @@ export default function ResultsPanel({
           </div>
 
           {/* Generated Response */}
-          <div className="mb-6 max-h-96 overflow-y-auto">
-            <div className="prose prose-invert max-w-none text-sm leading-relaxed text-text-primary">
-              <p>{response}</p>
+          <div className="mb-6 max-h-96 overflow-y-auto pr-3">
+            <div className="text-sm leading-relaxed text-text-primary whitespace-pre-wrap">
+              {response}
             </div>
           </div>
 
@@ -55,7 +52,7 @@ export default function ResultsPanel({
             </div>
             <div className="bg-surface-light p-4 rounded-lg border border-border">
               <p className="text-xs text-text-secondary mb-1">Your Question</p>
-              <p className="text-sm text-text-primary">{question}</p>
+              <p className="text-sm text-text-primary line-clamp-2">{question}</p>
             </div>
           </div>
 
@@ -75,7 +72,7 @@ export default function ResultsPanel({
           </div>
 
           {/* Check Cards - Scrollable Container */}
-          <div className="max-h-96 overflow-y-auto pr-2">
+          <div className="max-h-96 overflow-y-auto pr-2 space-y-4">
             {checks.map((check, idx) => (
               <CheckCard
                 key={idx}

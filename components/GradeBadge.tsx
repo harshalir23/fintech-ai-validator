@@ -4,19 +4,24 @@ interface GradeBadgeProps {
 
 export default function GradeBadge({ grade }: GradeBadgeProps) {
   const gradeConfig = {
-    A: { bg: 'from-success to-emerald-600', color: 'text-success', desc: 'Excellent' },
-    B: { bg: 'from-emerald-500 to-teal-600', color: 'text-emerald-400', desc: 'Good' },
-    C: { bg: 'from-yellow-500 to-amber-600', color: 'text-warning', desc: 'Fair' },
-    D: { bg: 'from-orange-500 to-red-600', color: 'text-orange-400', desc: 'Poor' },
-    E: { bg: 'from-error to-red-700', color: 'text-error', desc: 'Very Poor' },
-    F: { bg: 'from-red-600 to-red-800', color: 'text-error', desc: 'Failed' },
+    A: { gradientFrom: '#10b981', gradientTo: '#059669', color: 'text-success', desc: 'Excellent' },
+    B: { gradientFrom: '#06b6d4', gradientTo: '#0891b2', color: 'text-cyan-400', desc: 'Good' },
+    C: { gradientFrom: '#f59e0b', gradientTo: '#d97706', color: 'text-warning', desc: 'Fair' },
+    D: { gradientFrom: '#f97316', gradientTo: '#dc2626', color: 'text-orange-400', desc: 'Poor' },
+    E: { gradientFrom: '#ef4444', gradientTo: '#b91c1c', color: 'text-error', desc: 'Very Poor' },
+    F: { gradientFrom: '#dc2626', gradientTo: '#7f1d1d', color: 'text-error', desc: 'Failed' },
   }
 
   const config = gradeConfig[grade]
 
   return (
     <div className="flex flex-col items-center gap-3 p-6 rounded-lg bg-surface-light border border-border">
-      <div className={`w-24 h-24 rounded-full bg-gradient-to-br ${config.bg} flex items-center justify-center shadow-lg`}>
+      <div 
+        className="w-24 h-24 rounded-full flex items-center justify-center shadow-lg"
+        style={{
+          background: `linear-gradient(135deg, ${config.gradientFrom} 0%, ${config.gradientTo} 100%)`,
+        }}
+      >
         <span className="text-5xl font-bold text-white">{grade}</span>
       </div>
       <div className="text-center">

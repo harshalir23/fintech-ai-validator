@@ -22,6 +22,7 @@ export default function Home() {
   const [results, setResults] = useState<ResultData | null>(null)
 
   const handleSubmit = async (data: { context: string; question: string }) => {
+    console.log('[v0] Form submitted with data:', data)
     setInputData(data)
     setIsLoading(true)
 
@@ -62,10 +63,12 @@ export default function Home() {
       setResults(mockResults)
       setShowResults(true)
       setIsLoading(false)
+      console.log('[v0] Results loaded:', mockResults)
     }, 2000)
   }
 
   const handleRegenerate = () => {
+    console.log('[v0] Regenerating response')
     setIsLoading(true)
     setTimeout(() => {
       if (results) {
