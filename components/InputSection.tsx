@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 
 interface InputSectionProps {
   onSubmit: (data: { context: string; question: string }) => void
@@ -12,22 +12,22 @@ export default function InputSection({ onSubmit, isLoading }: InputSectionProps)
   const [fileName, setFileName] = useState<string>('')
   const [pasteText, setPasteText] = useState('')
   const [question, setQuestion] = useState('')
-  const [uploadedFile, setUploadedFile] = useState<File | null>(null)
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = useCallback((e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (file) {
       setFileName(file.name)
-      setUploadedFile(file)
     }
-  }
+  }, [])
 
-  const handleSubmit = () => {
+  const handleSubmit = useCallback(() => {
     const context = activeTab === 'file' ? fileName : pasteText
     if (context.trim() && question.trim()) {
       onSubmit({ context, question })
     }
-  }
+  }, [activeTab, fileName, pasteText, question, onSubmit])
+
+  const isSubmitDisabled = isLoading || !question.trim() || (!pasteText.trim() && !fileName)
 
   return (
     <div className="card p-6 mb-6">
@@ -35,13 +35,13 @@ export default function InputSection({ onSubmit, isLoading }: InputSectionProps)
       <div className="flex gap-6 border-b border-border mb-6">
         <button
           onClick={() => setActiveTab('paste')}
-          className={`tab-underline ${activeTab === 'paste' ? 'active' : ''}`}
+          className={activeTab === 'paste' ? 'tab-underline active' : 'tab-underline'}
         >
           Paste Text
         </button>
         <button
           onClick={() => setActiveTab('file')}
-          className={`tab-underline ${activeTab === 'file' ? 'active' : ''}`}
+          className={activeTab === 'file' ? 'tab-underline active' : 'tab-underline'}
         >
           Upload File
         </button>
@@ -60,9 +60,6 @@ export default function InputSection({ onSubmit, isLoading }: InputSectionProps)
               placeholder="Paste your documentation, response, or content here..."
               className="textarea-field w-full h-32"
               disabled={isLoading}
-              style={{
-                color: pasteText ? '#f1f5f9' : undefined,
-              }}
             />
             <p className="text-xs text-text-secondary mt-2">{pasteText.length} characters</p>
           </div>
@@ -109,16 +106,13 @@ export default function InputSection({ onSubmit, isLoading }: InputSectionProps)
           placeholder="What do you want to validate about this content? (e.g., Check for misleading claims, Verify compliance with regulations, etc.)"
           className="textarea-field w-full h-24"
           disabled={isLoading}
-          style={{
-            color: question ? '#f1f5f9' : undefined,
-          }}
         />
       </div>
 
       {/* Submit Button */}
       <button
         onClick={handleSubmit}
-        disabled={isLoading || !question.trim() || (!pasteText.trim() && !fileName)}
+        disabled={isSubmitDisabled}
         className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isLoading ? (

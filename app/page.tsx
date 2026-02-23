@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import InputSection from '@/components/InputSection'
 import ResultsPanel from '@/components/ResultsPanel'
 
@@ -21,14 +21,11 @@ export default function Home() {
   const [inputData, setInputData] = useState({ context: '', question: '' })
   const [results, setResults] = useState<ResultData | null>(null)
 
-  const handleSubmit = async (data: { context: string; question: string }) => {
-    console.log('[v0] Form submitted with data:', data)
+  const handleSubmit = useCallback((data: { context: string; question: string }) => {
     setInputData(data)
     setIsLoading(true)
 
-    // Simulate API call with timeout
     setTimeout(() => {
-      // Mock result based on the question/context
       const mockResults: ResultData = {
         response: `Based on your analysis of "${data.context}", here are the key findings:\n\nThe content demonstrates clear communication with generally accurate representations. However, there are some areas that require attention for full compliance and regulatory alignment. The response appropriately addresses the core requirements while maintaining a professional tone suitable for the context.`,
         grade: 'C',
@@ -63,12 +60,10 @@ export default function Home() {
       setResults(mockResults)
       setShowResults(true)
       setIsLoading(false)
-      console.log('[v0] Results loaded:', mockResults)
     }, 2000)
-  }
+  }, [])
 
-  const handleRegenerate = () => {
-    console.log('[v0] Regenerating response')
+  const handleRegenerate = useCallback(() => {
     setIsLoading(true)
     setTimeout(() => {
       if (results) {
@@ -79,20 +74,17 @@ export default function Home() {
       }
       setIsLoading(false)
     }, 2000)
-  }
+  }, [results, inputData.context])
 
   return (
     <div className="max-w-7xl mx-auto px-8 py-8">
-      {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-text-primary mb-2">Content Validation</h1>
         <p className="text-text-secondary">Upload or paste content to validate compliance, detect risks, and ensure quality standards.</p>
       </div>
 
-      {/* Input Section */}
       <InputSection onSubmit={handleSubmit} isLoading={isLoading} />
 
-      {/* Results Section */}
       {showResults && results && (
         <ResultsPanel
           response={results.response}

@@ -2,8 +2,9 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { memo } from 'react'
 
-export default function TopNavigation() {
+const TopNavigation = memo(function TopNavigation() {
   const pathname = usePathname()
 
   const isActive = (path: string) => pathname === path
@@ -23,25 +24,19 @@ export default function TopNavigation() {
         <div className="flex items-center gap-8">
           <Link
             href="/"
-            className={`text-sm font-medium transition-colors duration-200 ${
-              isActive('/') ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
-            }`}
+            className={isActive('/') ? 'text-sm font-medium text-accent transition-colors duration-200' : 'text-sm font-medium text-text-secondary hover:text-text-primary transition-colors duration-200'}
           >
             Validate
           </Link>
           <Link
             href="/history"
-            className={`text-sm font-medium transition-colors duration-200 ${
-              isActive('/history') ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
-            }`}
+            className={isActive('/history') ? 'text-sm font-medium text-accent transition-colors duration-200' : 'text-sm font-medium text-text-secondary hover:text-text-primary transition-colors duration-200'}
           >
             History
           </Link>
           <Link
             href="/about"
-            className={`text-sm font-medium transition-colors duration-200 ${
-              isActive('/about') ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
-            }`}
+            className={isActive('/about') ? 'text-sm font-medium text-accent transition-colors duration-200' : 'text-sm font-medium text-text-secondary hover:text-text-primary transition-colors duration-200'}
           >
             About
           </Link>
@@ -69,4 +64,6 @@ export default function TopNavigation() {
       </div>
     </nav>
   )
-}
+})
+
+export default TopNavigation
