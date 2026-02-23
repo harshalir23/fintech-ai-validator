@@ -32,7 +32,7 @@ const TabContent = memo(function TabContent({
           value={pasteText}
           onChange={(e) => setPasteText(e.target.value)}
           placeholder="Paste your documentation, response, or content here..."
-          className="textarea-field w-full h-32"
+          className="bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary focus:outline-none focus:border-accent resize-none w-full h-32"
           disabled={isLoading}
         />
         <p className="text-xs text-text-secondary mt-2">{pasteText.length} characters</p>
@@ -91,7 +91,7 @@ const InputSection = memo(function InputSection({ onSubmit, isLoading }: InputSe
   const isSubmitDisabled = isLoading || !question.trim() || (!pasteText.trim() && !fileName)
 
   return (
-    <div className="card p-6 mb-6">
+    <div className="bg-surface rounded-lg border border-border shadow-sm p-6 mb-6">
       {/* Tabs */}
       <div className="flex gap-6 border-b border-border mb-6">
         <button
@@ -129,7 +129,7 @@ const InputSection = memo(function InputSection({ onSubmit, isLoading }: InputSe
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
           placeholder="What do you want to validate about this content?"
-          className="textarea-field w-full h-24"
+          className="bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary focus:outline-none focus:border-accent resize-none w-full h-24"
           disabled={isLoading}
         />
       </div>
@@ -138,7 +138,7 @@ const InputSection = memo(function InputSection({ onSubmit, isLoading }: InputSe
       <button
         onClick={handleSubmit}
         disabled={isSubmitDisabled}
-        className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed"
+        className="px-4 py-2.5 bg-accent text-background rounded-lg font-medium hover:bg-accent/90 w-full disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {isLoading ? (
           <span className="flex items-center gap-2 justify-center">

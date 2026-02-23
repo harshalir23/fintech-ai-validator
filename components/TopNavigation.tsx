@@ -14,7 +14,7 @@ const TopNavigation = memo(function TopNavigation() {
       <div className="flex items-center justify-between px-8 h-16">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-blue-600 flex items-center justify-center">
+          <div className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
             <span className="text-background font-bold text-sm">AV</span>
           </div>
           <span className="text-lg font-semibold text-text-primary">AI Validator</span>

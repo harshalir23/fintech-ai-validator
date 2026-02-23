@@ -7,9 +7,9 @@ interface CheckCardProps {
 
 export default function CheckCard({ title, score, status, findings }: CheckCardProps) {
   const statusConfig = {
-    pass: { badge: 'badge-pass', label: 'PASS', color: 'text-success' },
-    warn: { badge: 'badge-warn', label: 'WARN', color: 'text-warning' },
-    fail: { badge: 'badge-fail', label: 'FAIL', color: 'text-error' },
+    pass: { badge: 'inline-flex items-center gap-1 px-2.5 py-1 bg-success/10 text-success text-xs font-medium rounded', label: 'PASS' },
+    warn: { badge: 'inline-flex items-center gap-1 px-2.5 py-1 bg-warning/10 text-warning text-xs font-medium rounded', label: 'WARN' },
+    fail: { badge: 'inline-flex items-center gap-1 px-2.5 py-1 bg-error/10 text-error text-xs font-medium rounded', label: 'FAIL' },
   }
 
   const config = statusConfig[status]
@@ -19,7 +19,7 @@ export default function CheckCard({ title, score, status, findings }: CheckCardP
   const progressColor = score >= 80 ? 'bg-success' : score >= 50 ? 'bg-warning' : 'bg-error'
 
   return (
-    <div className="card p-5 mb-4">
+    <div className="bg-surface rounded-lg border border-border shadow-sm p-5 mb-4">
       {/* Header */}
       <div className="flex items-start justify-between mb-4">
         <div>

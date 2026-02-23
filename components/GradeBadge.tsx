@@ -5,9 +5,9 @@ interface GradeBadgeProps {
 export default function GradeBadge({ grade }: GradeBadgeProps) {
   const gradeConfig = {
     A: { gradientFrom: '#10b981', gradientTo: '#059669', color: 'text-success', desc: 'Excellent' },
-    B: { gradientFrom: '#06b6d4', gradientTo: '#0891b2', color: 'text-cyan-400', desc: 'Good' },
+    B: { gradientFrom: '#06b6d4', gradientTo: '#0891b2', color: 'text-accent', desc: 'Good' },
     C: { gradientFrom: '#f59e0b', gradientTo: '#d97706', color: 'text-warning', desc: 'Fair' },
-    D: { gradientFrom: '#f97316', gradientTo: '#dc2626', color: 'text-orange-400', desc: 'Poor' },
+    D: { gradientFrom: '#f97316', gradientTo: '#dc2626', color: 'text-warning', desc: 'Poor' },
     E: { gradientFrom: '#ef4444', gradientTo: '#b91c1c', color: 'text-error', desc: 'Very Poor' },
     F: { gradientFrom: '#dc2626', gradientTo: '#7f1d1d', color: 'text-error', desc: 'Failed' },
   }

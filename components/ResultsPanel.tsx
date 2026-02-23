@@ -29,7 +29,7 @@ export default function ResultsPanel({
     <div className="grid grid-cols-3 gap-6 mt-8">
       {/* Left Panel - Response (60%) */}
       <div className="col-span-2">
-        <div className="card p-6">
+        <div className="bg-surface rounded-lg border border-border shadow-sm p-6">
           {/* Response Type Badge */}
           <div className="flex items-center gap-2 mb-4">
             <span className="inline-flex items-center gap-1 px-2.5 py-1 bg-accent/10 text-accent text-xs font-medium rounded">
@@ -57,7 +57,7 @@ export default function ResultsPanel({
           </div>
 
           {/* Regenerate Button */}
-          <button onClick={onRegenerate} className="btn-secondary w-full mt-4">
+          <button onClick={onRegenerate} className="px-4 py-2.5 bg-surface-light text-text-primary rounded-lg font-medium border border-border hover:bg-surface-light/80 w-full mt-4">
             Regenerate Response
           </button>
         </div>
