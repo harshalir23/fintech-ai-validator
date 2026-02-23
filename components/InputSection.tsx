@@ -60,6 +60,9 @@ export default function InputSection({ onSubmit, isLoading }: InputSectionProps)
               placeholder="Paste your documentation, response, or content here..."
               className="textarea-field w-full h-32"
               disabled={isLoading}
+              style={{
+                color: pasteText ? '#f1f5f9' : undefined,
+              }}
             />
             <p className="text-xs text-text-secondary mt-2">{pasteText.length} characters</p>
           </div>
@@ -106,6 +109,9 @@ export default function InputSection({ onSubmit, isLoading }: InputSectionProps)
           placeholder="What do you want to validate about this content? (e.g., Check for misleading claims, Verify compliance with regulations, etc.)"
           className="textarea-field w-full h-24"
           disabled={isLoading}
+          style={{
+            color: question ? '#f1f5f9' : undefined,
+          }}
         />
       </div>
 

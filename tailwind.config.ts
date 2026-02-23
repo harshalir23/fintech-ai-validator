@@ -19,12 +19,6 @@ const config: Config = {
         warning: '#f59e0b',
         error: '#ef4444',
       },
-      backgroundColor: {
-        DEFAULT: '#0f1419',
-      },
-      textColor: {
-        DEFAULT: '#f1f5f9',
-      },
     },
   },
   plugins: [],

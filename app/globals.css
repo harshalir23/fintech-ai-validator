@@ -16,10 +16,6 @@
   --error: #ef4444;
 }
 
-* {
-  @apply border-border;
-}
-
 html {
   @apply scroll-smooth;
   scrollbar-color: #334155 #1a1f2e;
@@ -85,10 +81,10 @@ body {
   }
 
   .input-field {
-    @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-all duration-200;
+    @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-all duration-200;
   }
 
   .textarea-field {
-    @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary placeholder-text-secondary/50 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-all duration-200 resize-none;
+    @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-all duration-200 resize-none;
   }
 }
