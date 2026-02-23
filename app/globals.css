@@ -1,46 +1,45 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
 
-/* Professional Minimal Dark Theme */
-:root {
-  --background: #0f1419;
-  --surface: #1a1f2e;
-  --surface-light: #242d3d;
-  --border: #334155;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --accent: #0ea5e9;
-  --success: #10b981;
-  --warning: #f59e0b;
-  --error: #ef4444;
+@theme {
+  --color-background: #0f1419;
+  --color-surface: #1a1f2e;
+  --color-surface-light: #242d3d;
+  --color-border: #334155;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-accent: #0ea5e9;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
 }
 
-html {
-  @apply scroll-smooth;
-  scrollbar-color: #334155 #1a1f2e;
-}
+@layer base {
+  body {
+    @apply bg-background text-text-primary;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
 
-html::-webkit-scrollbar {
-  width: 8px;
-}
+  html {
+    @apply scroll-smooth;
+    scrollbar-color: #334155 #1a1f2e;
+  }
 
-html::-webkit-scrollbar-track {
-  background: #1a1f2e;
-}
+  html::-webkit-scrollbar {
+    width: 8px;
+  }
 
-html::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 4px;
-}
+  html::-webkit-scrollbar-track {
+    background: #1a1f2e;
+  }
 
-html::-webkit-scrollbar-thumb:hover {
-  background: #475569;
-}
+  html::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+  }
 
-body {
-  @apply bg-background text-text-primary;
-  font-feature-settings: "rlig" 1, "calt" 1;
+  html::-webkit-scrollbar-thumb:hover {
+    background: #475569;
+  }
 }
 
 @layer components {
