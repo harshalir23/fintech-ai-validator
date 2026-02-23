@@ -5,29 +5,10 @@
 @layer base {
   html {
     @apply scroll-smooth;
-    scrollbar-color: #334155 #1a1f2e;
-  }
-
-  html::-webkit-scrollbar {
-    width: 8px;
-  }
-
-  html::-webkit-scrollbar-track {
-    background: #1a1f2e;
-  }
-
-  html::-webkit-scrollbar-thumb {
-    background: #334155;
-    border-radius: 4px;
-  }
-
-  html::-webkit-scrollbar-thumb:hover {
-    background: #475569;
   }
 
   body {
     @apply bg-background text-text-primary;
-    font-feature-settings: "rlig" 1, "calt" 1;
   }
 }
 
@@ -36,16 +17,12 @@
     @apply bg-surface rounded-lg border border-border shadow-sm;
   }
 
-  .card-elevated {
-    @apply bg-surface-light rounded-lg border border-border shadow-md;
-  }
-
   .btn-primary {
-    @apply px-4 py-2.5 bg-accent text-background rounded-lg font-medium hover:bg-blue-400 transition-colors duration-200;
+    @apply px-4 py-2.5 bg-accent text-background rounded-lg font-medium hover:bg-accent/90;
   }
 
   .btn-secondary {
-    @apply px-4 py-2.5 bg-surface-light text-text-primary rounded-lg font-medium border border-border hover:bg-surface-light/80 transition-colors duration-200;
+    @apply px-4 py-2.5 bg-surface-light text-text-primary rounded-lg font-medium border border-border hover:bg-surface-light/80;
   }
 
   .badge-pass {
@@ -60,19 +37,11 @@
     @apply inline-flex items-center gap-1 px-2.5 py-1 bg-error/10 text-error text-xs font-medium rounded;
   }
 
-  .tab-underline {
-    @apply relative pb-2 text-text-secondary hover:text-text-primary cursor-pointer;
-  }
-
-  .tab-underline.active {
-    @apply text-accent border-b-2 border-accent;
-  }
-
   .input-field {
-    @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-all duration-200;
+    @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary focus:outline-none focus:border-accent;
   }
 
   .textarea-field {
-    @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/20 transition-all duration-200 resize-none;
+    @apply bg-surface border border-border rounded-lg px-4 py-2.5 text-text-primary focus:outline-none focus:border-accent resize-none;
   }
 }
