@@ -72,7 +72,7 @@
   }
 
   .tab-underline {
-    @apply relative pb-2 text-text-secondary hover:text-text-primary transition-colors duration-200 cursor-pointer;
+    @apply relative pb-2 text-text-secondary hover:text-text-primary cursor-pointer;
   }
 
   .tab-underline.active {
